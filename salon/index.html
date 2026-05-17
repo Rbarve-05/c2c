@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Velvet Glow Salon - Premium Salon & Beauty Studio in Thane</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: #0B0B0C;
+            color: #F5F5F5;
+            font-family: -apple-system-font, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ===== TYPOGRAPHY ===== */
+        h1, h2, h3, h4, h5, h6 {
+            font-weight: 600;
+            letter-spacing: -0.5px;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            line-height: 1.2;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.8rem;
+        }
+
+        p {
+            color: #B5B5B5;
+            font-size: 1rem;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* ===== BUTTONS ===== */
+        .btn {
+            padding: 12px 28px;
+            border: none;
+            border-radius: 4px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-primary {
+            background-color: #FFFFFF;
+            color: #0B0B0C;
+        }
+
+        .btn-primary:hover {
+            background-color: #F5F5F5;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(255, 255, 255, 0.15);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: #FFFFFF;
+            border: 1px solid #FFFFFF;
+        }
+
+        .btn-secondary:hover {
+            background-color: #FFFFFF;
+            color: #0B0B0C;
+            transform: translateY(-2px);
+        }
+
+        .btn-small {
+            padding: 8px 16px;
+            font-size: 0.9rem;
+            text-transform: capitalize;
+        }
+
+        /* ===== NAVBAR ===== */
+        nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background-color: rgba(11, 11, 12, 0.98);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #242428;
+            padding: 1rem 2rem;
+        }
+
+        .navbar-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: #FFFFFF;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 3rem;
+            align-items: center;
+            list-style: none;
+        }
+
+        .nav-menu a {
+            color: #B5B5B5;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-menu a:hover {
+            color: #FFFFFF;
+        }
+
+        .nav-menu .btn {
+            margin-left: 1rem;
+        }
+
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+        }
+
+        .menu-toggle span {
+            width: 25px;
+            height: 2px;
+            background-color: #FFFFFF;
+            transition: 0.3s;
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 4rem 2rem;
+            background: linear-gradient(135deg, #0B0B0C 0%, #121214 100%);
+        }
+
+        .hero-content {
+            max-width: 900px;
+        }
+
+        .hero h1 {
+            margin-bottom: 1.5rem;
+            color: #FFFFFF;
+        }
+
+        .hero-subheading {
+            font-size: 1.2rem;
+            color: #B5B5B5;
+            margin-bottom: 2.5rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .trust-badges {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-top: 3rem;
+            padding-top: 2rem;
+            border-top: 1px solid #242428;
+        }
+
+        .badge {
+            font-size: 0.95rem;
+            color: #B5B5B5;
+        }
+
+        .badge-icon {
+            font-size: 1.5rem;
+            margin-right: 0.5rem;
+        }
+
+        /* ===== CONTAINER ===== */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        section {
+            padding: 5rem 2rem;
+            border-bottom: 1px solid #242428;
+        }
+
+        section.light {
+            background-color: #121214;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        /* ===== SERVICES SECTION ===== */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            background-color: #0B0B0C;
+            border: 1px solid #242428;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            border-radius: 4px;
+        }
+
+        .service-card:hover {
+            border-color: #FFFFFF;
+            background-color: #121214;
+            transform: translateY(-4px);
+        }
+
+        .service-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .service-card h3 {
+            margin-bottom: 0.8rem;
+            color: #FFFFFF;
+        }
+
+        .service-card p {
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+            min-height: 2.8em;
+        }
+
+        /* ===== PRICE LIST SECTION ===== */
+        .price-table {
+            max-width: 700px;
+            margin: 0 auto;
+            background-color: #0B0B0C;
+            border: 1px solid #242428;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .price-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 1.5rem 2rem;
+            border-bottom: 1px solid #242428;
+            align-items: center;
+        }
+
+        .price-row:last-child {
+            border-bottom: none;
+        }
+
+        .price-row.header {
+            background-color: #121214;
+            font-weight: 600;
+            color: #FFFFFF;
+        }
+
+        .price-name {
+            flex: 1;
+            color: #F5F5F5;
+        }
+
+        .price-amount {
+            color: #FFFFFF;
+            font-weight: 600;
+            min-width: 100px;
+            text-align: right;
+        }
+
+        .price-note {
+            text-align: center;
+            margin-top: 2rem;
+            font-size: 0.9rem;
+            color: #B5B5B5;
+            font-style: italic;
+        }
+
+        /* ===== WHY CHOOSE SECTION ===== */
+        .why-choose-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .why-card {
+            background-color: #0B0B0C;
+            border: 1px solid #242428;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+
+        .why-card:hover {
+            border-color: #FFFFFF;
+            background-color: #121214;
+        }
+
+        .why-card h3 {
+            color: #FFFFFF;
+            margin-bottom: 1rem;
+        }
+
+        /* ===== GALLERY SECTION ===== */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .gallery-item {
+            aspect-ratio: 4/3;
+            background-color: #121214;
+            border: 1px solid #242428;
+            border-radius: 4px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .gallery-item:hover {
+            border-color: #FFFFFF;
+            transform: scale(1.02);
+        }
+
+        .gallery-placeholder {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #242428 0%, #121214 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #B5B5B5;
+            font-size: 3rem;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* ===== REVIEWS SECTION ===== */
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .review-card {
+            background-color: #0B0B0C;
+            border: 1px solid #242428;
+            padding: 2rem;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+        }
+
+        .review-card:hover {
+            border-color: #FFFFFF;
+            background-color: #121214;
+        }
+
+        .review-stars {
+            font-size: 1rem;
+            color: #FFFFFF;
+            margin-bottom: 1rem;
+        }
+
+        .review-text {
+            color: #B5B5B5;
+            margin-bottom: 1.5rem;
+            font-style: italic;
+        }
+
+        .review-author {
+            color: #F5F5F5;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        /* ===== HOURS & LOCATION SECTION ===== */
+        .hours-location {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            max-width: 1000px;
+            margin: 0 auto;
+            align-items: start;
+        }
+
+        .hours-box, .location-box {
+            background-color: #0B0B0C;
+            border: 1px solid #242428;
+            padding: 2.5rem;
+            border-radius: 4px;
+        }
+
+        .hours-box h3, .location-box h3 {
+            margin-bottom: 1.5rem;
+            color: #FFFFFF;
+        }
+
+        .hours-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.8rem 0;
+            border-bottom: 1px solid #242428;
+            color: #B5B5B5;
+            font-size: 0.95rem;
+        }
+
+        .hours-item:last-child {
+            border-bottom: none;
+        }
+
+        .hours-day {
+            font-weight: 600;
+            color: #F5F5F5;
+        }
+
+        .location-info {
+            color: #B5B5B5;
+            margin-bottom: 1.5rem;
+        }
+
+        .map-placeholder {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(135deg, #242428 0%, #121214 100%);
+            border: 1px solid #242428;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #B5B5B5;
+        }
+
+        /* ===== CONTACT FORM SECTION ===== */
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: #F5F5F5;
+            font-size: 0.95rem;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 12px 16px;
+            background-color: #0B0B0C;
+            border: 1px solid #242428;
+            color: #F5F5F5;
+            border-radius: 4px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #FFFFFF;
+            box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .contact-form .btn {
+            width: 100%;
+            margin-top: 1rem;
+        }
+
+        .form-success {
+            background-color: #121214;
+            border: 1px solid #242428;
+            padding: 1.5rem;
+            border-radius: 4px;
+            text-align: center;
+            display: none;
+            margin-top: 2rem;
+        }
+
+        .form-success.show {
+            display: block;
+        }
+
+        .success-message {
+            color: #FFFFFF;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .success-subtext {
+            color: #B5B5B5;
+            font-size: 0.95rem;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background-color: #121214;
+            border-top: 1px solid #242428;
+            padding: 3rem 2rem;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h4 {
+            color: #FFFFFF;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-section a {
+            color: #B5B5B5;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section a:hover {
+            color: #FFFFFF;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid #242428;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+            color: #B5B5B5;
+        }
+
+        .social-links a:hover {
+            border-color: #FFFFFF;
+            color: #FFFFFF;
+            background-color: #0B0B0C;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #242428;
+            padding-top: 2rem;
+            text-align: center;
+            color: #B5B5B5;
+            font-size: 0.9rem;
+        }
+
+        .footer-tagline {
+            font-weight: 600;
+            color: #FFFFFF;
+            margin-bottom: 0.5rem;
+        }
+
+        /* ===== FLOATING WHATSAPP BUTTON ===== */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 60px;
+            height: 60px;
+            background-color: #FFFFFF;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 999;
+            box-shadow: 0 4px 12px rgba(255, 255, 255, 0.25);
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 24px rgba(255, 255, 255, 0.4);
+        }
+
+        .whatsapp-float svg {
+            width: 30px;
+            height: 30px;
+            fill: #0B0B0C;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            h2 {
+                font-size: 1.8rem;
+            }
+
+            .navbar-container {
+                padding: 0;
+            }
+
+            .nav-menu {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                flex-direction: column;
+                gap: 1rem;
+                background-color: rgba(11, 11, 12, 0.98);
+                padding: 1.5rem 2rem;
+                border-bottom: 1px solid #242428;
+                width: 100%;
+            }
+
+            .nav-menu.active {
+                display: flex;
+            }
+
+            .menu-toggle {
+                display: flex;
+            }
+
+            .nav-menu .btn {
+                margin-left: 0;
+                width: 100%;
+                text-align: center;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .hero-buttons .btn {
+                width: 100%;
+            }
+
+            .trust-badges {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .hours-location {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            section {
+                padding: 3rem 1rem;
+            }
+
+            .whatsapp-float {
+                bottom: 1rem;
+                right: 1rem;
+                width: 50px;
+                height: 50px;
+            }
+
+            .whatsapp-float svg {
+                width: 24px;
+                height: 24px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+
+            h2 {
+                font-size: 1.4rem;
+            }
+
+            .hero {
+                min-height: 70vh;
+                padding: 2rem 1rem;
+            }
+
+            .hero-subheading {
+                font-size: 1rem;
+            }
+
+            .nav-menu {
+                gap: 0.8rem;
+            }
+
+            .container {
+                padding: 0 1rem;
+            }
+
+            .price-row {
+                padding: 1rem;
+                font-size: 0.9rem;
+            }
+
+            .price-amount {
+                min-width: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ===== NAVBAR ===== -->
+    <nav>
+        <div class="navbar-container">
+            <div class="logo">Velvet Glow</div>
+            <div class="menu-toggle" id="menuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#services" onclick="scrollToSection(event)">Services</a></li>
+                <li><a href="#pricing" onclick="scrollToSection(event)">Price List</a></li>
+                <li><a href="#gallery" onclick="scrollToSection(event)">Gallery</a></li>
+                <li><a href="#reviews" onclick="scrollToSection(event)">Reviews</a></li>
+                <li><a href="#contact" onclick="scrollToSection(event)">Contact</a></li>
+                <li><button class="btn btn-primary" onclick="scrollToSection({target: {getAttribute: () => '#booking'}})">Book Appointment</button></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ===== HERO SECTION ===== -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Premium Salon & Beauty Studio in Thane.</h1>
+            <p class="hero-subheading">Expert stylists, hygienic facilities, and premium services for your confidence.</p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary" onclick="scrollToSection({target: {getAttribute: () => '#booking'}})">Book Appointment</button>
+                <button class="btn btn-secondary" onclick="openWhatsApp()">WhatsApp Now</button>
+            </div>
+            <div class="trust-badges">
+                <div class="badge"><span class="badge-icon">✂️</span> Expert Stylists</div>
+                <div class="badge"><span class="badge-icon">🧼</span> Hygienic & Clean Setup</div>
+                <div class="badge"><span class="badge-icon">⭐</span> 4.8+ Customer Rating</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SERVICES SECTION ===== -->
+    <section class="light" id="services">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Services</h2>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">✂️</div>
+                    <h3>Haircut & Styling</h3>
+                    <p>Professional haircuts tailored to your style and face shape.</p>
+                    <button class="btn btn-small btn-secondary" onclick="enquireService('Haircut & Styling')">Enquire</button>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">💆</div>
+                    <h3>Hair Spa</h3>
+                    <p>Luxurious hair spa treatment for deep nourishment and shine.</p>
+                    <button class="btn btn-small btn-secondary" onclick="enquireService('Hair Spa')">Enquire</button>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">💅</div>
+                    <h3>Facial & Cleanup</h3>
+                    <p>Premium facial treatments with quality skincare products.</p>
+                    <button class="btn btn-small btn-secondary" onclick="enquireService('Facial & Cleanup')">Enquire</button>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🧔</div>
+                    <h3>Beard Grooming</h3>
+                    <p>Expert beard trimming and styling for a polished look.</p>
+                    <button class="btn btn-small btn-secondary" onclick="enquireService('Beard Grooming')">Enquire</button>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">✨</div>
+                    <h3>Waxing</h3>
+                    <p>Professional waxing services for smooth, hair-free skin.</p>
+                    <button class="btn btn-small btn-secondary" onclick="enquireService('Waxing')">Enquire</button>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">💄</div>
+                    <h3>Bridal Makeup</h3>
+                    <p>Stunning bridal makeup packages for your special day.</p>
+                    <button class="btn btn-small btn-secondary" onclick="enquireService('Bridal Makeup')">Enquire</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PRICE LIST SECTION ===== -->
+    <section id="pricing">
+        <div class="container">
+            <div class="section-title">
+                <h2>Price List</h2>
+            </div>
+            <div class="price-table">
+                <div class="price-row header">
+                    <div class="price-name">Service</div>
+                    <div class="price-amount">Price (₹)</div>
+                </div>
+                <div class="price-row">
+                    <div class="price-name">Haircut</div>
+                    <div class="price-amount">₹400 - ₹600</div>
+                </div>
+                <div class="price-row">
+                    <div class="price-name">Beard Trim</div>
+                    <div class="price-amount">₹200 - ₹300</div>
+                </div>
+                <div class="price-row">
+                    <div class="price-name">Hair Spa</div>
+                    <div class="price-amount">₹800 - ₹1200</div>
+                </div>
+                <div class="price-row">
+                    <div class="price-name">Facial</div>
+                    <div class="price-amount">₹600 - ₹900</div>
+                </div>
+                <div class="price-row">
+                    <div class="price-name">Waxing (Full Body)</div>
+                    <div class="price-amount">₹1200 - ₹1800</div>
+                </div>
+                <div class="price-row">
+                    <div class="price-name">Bridal Makeup</div>
+                    <div class="price-amount">₹3000 - ₹5000</div>
+                </div>
+                <div class="price-row">
+                    <div class="price-name">Hair Coloring</div>
+                    <div class="price-amount">₹1000 - ₹2000</div>
+                </div>
+            </div>
+            <p class="price-note">Final price may vary based on hair length and service requirements.</p>
+        </div>
+    </section>
+
+    <!-- ===== WHY CHOOSE VELVET GLOW ===== -->
+    <section class="light">
+        <div class="container">
+            <div class="section-title">
+                <h2>Why Choose Velvet Glow</h2>
+            </div>
+            <div class="why-choose-grid">
+                <div class="why-card">
+                    <h3>Premium Products</h3>
+                    <p>We use only high-quality, internationally certified products for all treatments and services.</p>
+                </div>
+                <div class="why-card">
+                    <h3>Trained Professionals</h3>
+                    <p>Our stylists are certified and experienced, dedicated to giving you the best results.</p>
+                </div>
+                <div class="why-card">
+                    <h3>Comfortable Experience</h3>
+                    <p>Enjoy a clean, hygienic, and peaceful environment designed for your relaxation.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== GALLERY SECTION ===== -->
+    <section id="gallery">
+        <div class="container">
+            <div class="section-title">
+                <h2>Gallery</h2>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <div class="gallery-placeholder">📸</div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-placeholder">📸</div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-placeholder">📸</div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-placeholder">📸</div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-placeholder">📸</div>
+                </div>
+                <div class="gallery-item">
+                    <div class="gallery-placeholder">📸</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== REVIEWS SECTION ===== -->
+    <section class="light" id="reviews">
+        <div class="container">
+            <div class="section-title">
+                <h2>Customer Reviews</h2>
+            </div>
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <div class="review-stars">★★★★★</div>
+                    <p class="review-text">"Clean salon, great haircut, and very polite staff. Highly recommended!"</p>
+                    <p class="review-author">— Rohit Sharma</p>
+                </div>
+                <div class="review-card">
+                    <div class="review-stars">★★★★★</div>
+                    <p class="review-text">"The bridal makeup service was absolutely stunning. Made me feel like a queen!"</p>
+                    <p class="review-author">— Priya Patel</p>
+                </div>
+                <div class="review-card">
+                    <div class="review-stars">★★★★★</div>
+                    <p class="review-text">"Best salon experience in Thane. Professional service and amazing ambiance."</p>
+                    <p class="review-author">— Aisha Khan</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== HOURS & LOCATION SECTION ===== -->
+    <section id="hours-location">
+        <div class="container">
+            <div class="section-title">
+                <h2>Hours & Location</h2>
+            </div>
+            <div class="hours-location">
+                <div class="hours-box">
+                    <h3>Working Hours</h3>
+                    <div class="hours-item">
+                        <span class="hours-day">Monday – Sunday</span>
+                        <span>10:00 AM – 9:00 PM</span>
+                    </div>
+                    <div class="hours-item">
+                        <span class="hours-day">Appointments</span>
+                        <span>Available Daily</span>
+                    </div>
+                    <div class="hours-item">
+                        <span class="hours-day">Walk-ins</span>
+                        <span>Preferred 2–3 hrs prior</span>
+                    </div>
+                </div>
+                <div class="location-box">
+                    <h3>Location</h3>
+                    <p class="location-info">Thane West, Mumbai<br>Maharashtra, India</p>
+                    <div class="map-placeholder">📍 Google Map</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== CONTACT FORM SECTION ===== -->
+    <section class="light" id="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>Book Your Appointment</h2>
+            </div>
+            <form class="contact-form" id="bookingForm" onsubmit="handleFormSubmit(event)">
+                <div class="form-group">
+                    <label for="fullName">Full Name *</label>
+                    <input type="text" id="fullName" name="fullName" required>
+                </div>
+                <div class="form-group">
+                    <label for="phone">Phone / WhatsApp *</label>
+                    <input type="tel" id="phone" name="phone" required>
+                </div>
+                <div class="form-group">
+                    <label for="service">Select Service *</label>
+                    <select id="service" name="service" required>
+                        <option value="">-- Choose a service --</option>
+                        <option value="Haircut & Styling">Haircut & Styling</option>
+                        <option value="Hair Spa">Hair Spa</option>
+                        <option value="Facial & Cleanup">Facial & Cleanup</option>
+                        <option value="Beard Grooming">Beard Grooming</option>
+                        <option value="Waxing">Waxing</option>
+                        <option value="Bridal Makeup">Bridal Makeup</option>
+                        <option value="Hair Coloring">Hair Coloring</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="date">Preferred Date (Optional)</label>
+                        <input type="date" id="date" name="date">
+                    </div>
+                    <div class="form-group">
+                        <label for="time">Preferred Time (Optional)</label>
+                        <input type="time" id="time" name="time">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="message">Message (Optional)</label>
+                    <textarea id="message" name="message" placeholder="Any specific requests or details..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary">Confirm Booking Request</button>
+                <div class="form-success" id="successMessage">
+                    <div class="success-message">✅ Thanks! We'll confirm your appointment shortly.</div>
+                    <div class="success-subtext">You'll receive a WhatsApp confirmation within 2 hours.</div>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <div class="footer-tagline">Velvet Glow</div>
+                <p style="color: #B5B5B5; margin-bottom: 1rem;">Clean Cuts. Smooth Skin. Confident You.</p>
+                <p style="font-size: 0.9rem; color: #B5B5B5;">Walk-ins available | Prior booking recommended</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#pricing">Price List</a></li>
+                    <li><a href="#gallery">Gallery</a></li>
+                    <li><a href="#reviews">Reviews</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Contact</h4>
+                <ul>
+                    <li><a href="tel:+919876543210">📞 +91 98765 43210</a></li>
+                    <li><a href="https://wa.me/919876543210" target="_blank">💬 WhatsApp</a></li>
+                    <li><a href="https://instagram.com/velvetglowsalon" target="_blank">📷 Instagram</a></li>
+                </ul>
+                <div class="social-links">
+                    <a href="https://wa.me/919876543210" target="_blank" title="WhatsApp">W</a>
+                    <a href="https://instagram.com/velvetglowsalon" target="_blank" title="Instagram">I</a>
+                    <a href="tel:+919876543210" title="Phone">P</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 Velvet Glow Salon. All rights reserved. | Premium Salon in Thane West, Mumbai</p>
+        </div>
+    </footer>
+
+    <!-- ===== FLOATING WHATSAPP BUTTON ===== -->
+    <div class="whatsapp-float" onclick="openWhatsApp()" title="Chat with us on WhatsApp">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.67-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.076 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421-7.403h-.004c-1.025 0-2.031.394-2.77 1.107a3.908 3.908 0 1 0 5.52 5.51c.64-.755 1.025-1.739 1.025-2.757 0-2.163-1.756-3.92-3.92-3.92z"/>
+        </svg>
+    </div>
+
+    <script>
+        // ===== MOBILE MENU TOGGLE =====
+        const menuToggle = document.getElementById('menuToggle');
+        const navMenu = document.getElementById('navMenu');
+
+        menuToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+        });
+
+        // Close menu when a link is clicked
+        document.querySelectorAll('.nav-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+            });
+        });
+
+        // ===== SMOOTH SCROLL FOR NAVBAR LINKS =====
+        function scrollToSection(event) {
+            event.preventDefault();
+            const target = event.target.getAttribute('href') || '#booking';
+            const element = document.querySelector(target);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth' });
+                navMenu.classList.remove('active');
+            }
+        }
+
+        // ===== WHATSAPP FUNCTIONS =====
+        function openWhatsApp() {
+            const phoneNumber = '919876543210';
+            const message = encodeURIComponent('Hi Velvet Glow Salon, I want to book an appointment.');
+            window.open(`https://wa.me/${phoneNumber}?text=${message}`, '_blank');
+        }
+
+        function enquireService(serviceName) {
+            const phoneNumber = '919876543210';
+            const message = encodeURIComponent(`Hi Velvet Glow Salon, I'm interested in ${serviceName}. Can you provide more details and availability?`);
+            window.open(`https://wa.me/${phoneNumber}?text=${message}`, '_blank');
+        }
+
+        // ===== FORM SUBMISSION =====
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            
+            const fullName = document.getElementById('fullName').value;
+            const phone = document.getElementById('phone').value;
+            const service = document.getElementById('service').value;
+            const date = document.getElementById('date').value;
+            const time = document.getElementById('time').value;
+            const message = document.getElementById('message').value;
+
+            // Prepare WhatsApp message
+            let whatsappMessage = `Appointment Request:\n\nName: ${fullName}\nPhone: ${phone}\nService: ${service}`;
+            
+            if (date) whatsappMessage += `\nPreferred Date: ${date}`;
+            if (time) whatsappMessage += `\nPreferred Time: ${time}`;
+            if (message) whatsappMessage += `\nMessage: ${message}`;
+
+            const phoneNumber = '919876543210';
+            const encodedMessage = encodeURIComponent(whatsappMessage);
+
+            // Show success message
+            const successMessage = document.getElementById('successMessage');
+            successMessage.classList.add('show');
+
+            // Reset form
+            document.getElementById('bookingForm').reset();
+
+            // Send to WhatsApp after 2 seconds
+            setTimeout(() => {
+                window.open(`https://wa.me/${phoneNumber}?text=${encodedMessage}`, '_blank');
+            }, 1500);
+
+            // Hide success message after 5 seconds
+            setTimeout(() => {
+                successMessage.classList.remove('show');
+            }, 5000);
+        }
+
+        // ===== SMOOTH SCROLL BEHAVIOR =====
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href !== '#' && document.querySelector(href)) {
+                    e.preventDefault();
+                    document.querySelector(href).scrollIntoView({ behavior: 'smooth' });
+                    navMenu.classList.remove('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

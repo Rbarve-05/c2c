@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apex Coaching Classes | Board & Competitive Exam Coaching</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #0B0B0C;
+            --bg-secondary: #121214;
+            --text-primary: #F5F5F5;
+            --text-secondary: #B5B5B5;
+            --border-color: #242428;
+            --accent: #FFFFFF;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ========== NAVBAR ========== */
+        nav {
+            position: sticky;
+            top: 0;
+            background: var(--bg-primary);
+            border-bottom: 1px solid var(--border-color);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .nav-logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-menu {
+            display: none;
+            gap: 2rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-menu a {
+            color: var(--text-primary);
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+        }
+
+        .nav-menu a:hover {
+            color: var(--text-secondary);
+        }
+
+        .nav-cta {
+            background: var(--accent);
+            color: var(--bg-primary);
+            padding: 0.6rem 1.5rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: opacity 0.3s ease;
+        }
+
+        .nav-cta:hover {
+            opacity: 0.85;
+        }
+
+        .mobile-menu-toggle {
+            background: none;
+            border: none;
+            color: var(--text-primary);
+            cursor: pointer;
+            font-size: 1.5rem;
+        }
+
+        /* ========== HERO SECTION ========== */
+        .hero {
+            padding: 4rem 2rem;
+            text-align: center;
+            min-height: 70vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, rgba(18, 18, 20, 0.8) 0%, rgba(11, 11, 12, 0.9) 100%), 
+                        url('https://images.unsplash.com/photo-1552664730-d307ca884978?w=1200&h=800&fit=crop') center/cover;
+            background-attachment: fixed;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 2.2rem;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        .hero .subheading {
+            color: var(--text-secondary);
+            font-size: 1.05rem;
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 3rem;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: var(--bg-primary);
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            opacity: 0.85;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--accent);
+            padding: 0.8rem 2rem;
+            border: 2px solid var(--accent);
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            background: var(--accent);
+            color: var(--bg-primary);
+        }
+
+        .trust-badges {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .badge {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* ========== SECTION GENERAL ========== */
+        section {
+            padding: 4rem 2rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        section h2 {
+            font-size: 2rem;
+            margin-bottom: 3rem;
+            text-align: center;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        /* ========== WHY CHOOSE US ========== */
+        .why-choose-us {
+            background: var(--bg-secondary);
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        .card {
+            background: var(--bg-primary);
+            padding: 2rem;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            border-color: var(--text-secondary);
+            transform: translateY(-4px);
+        }
+
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 6px;
+            background: var(--bg-secondary);
+            margin-bottom: 1rem;
+            overflow: hidden;
+        }
+
+        .card-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.8rem;
+            font-weight: 600;
+        }
+
+        .card p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .card-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #242428 0%, #1a1a1e 100%);
+            border-radius: 6px;
+            margin-bottom: 1rem;
+            overflow: hidden;
+        }
+
+        .card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* ========== COURSES ========== */
+        .courses {
+            background: var(--bg-primary);
+        }
+
+        .course-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+
+        .course-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-4px);
+        }
+
+        .course-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #242428 0%, #1a1a1e 100%);
+            overflow: hidden;
+        }
+
+        .course-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .course-content {
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            flex: 1;
+        }
+
+        .course-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .course-desc {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        .btn-small {
+            background: transparent;
+            color: var(--accent);
+            padding: 0.6rem 1.2rem;
+            border: 1px solid var(--accent);
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            font-weight: 600;
+            width: fit-content;
+            transition: all 0.3s ease;
+        }
+
+        .btn-small:hover {
+            background: var(--accent);
+            color: var(--bg-primary);
+        }
+
+        /* ========== RESULTS ========== */
+        .results {
+            background: var(--bg-secondary);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        .stat-card {
+            background: var(--bg-primary);
+            padding: 2rem;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--accent);
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        /* ========== TESTIMONIALS ========== */
+        .testimonials {
+            background: var(--bg-primary);
+        }
+
+        .testimonial-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .testimonial-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .testimonial-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            overflow: hidden;
+            flex-shrink: 0;
+            background: var(--border-color);
+        }
+
+        .testimonial-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .testimonial-info h4 {
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        .testimonial-text {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            font-style: italic;
+            line-height: 1.6;
+        }
+
+        .testimonial-author {
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        .testimonial-class {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+
+        /* ========== TIMINGS & ADDRESS ========== */
+        .timings {
+            background: var(--bg-secondary);
+        }
+
+        .timings-content {
+            max-width: 900px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        .timing-info {
+            background: var(--bg-primary);
+            padding: 2rem;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+        }
+
+        .timing-info h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .timing-info p {
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .map-placeholder {
+            background: var(--bg-primary);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            padding: 0;
+            text-align: center;
+            color: var(--text-secondary);
+            min-height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background-image: url('https://images.unsplash.com/photo-1570129477492-45ea003028cb?w=900&h=300&fit=crop');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .map-placeholder::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: rgba(11, 11, 12, 0.6);
+        }
+
+        /* ========== CONTACT FORM ========== */
+        .contact {
+            background: var(--bg-primary);
+        }
+
+        .contact-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.8rem;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            border-radius: 4px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .form-submit {
+            width: 100%;
+            padding: 0.8rem;
+            background: var(--accent);
+            color: var(--bg-primary);
+            border: none;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .form-submit:hover {
+            opacity: 0.85;
+        }
+
+        .success-message {
+            display: none;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            padding: 1.5rem;
+            border-radius: 6px;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .success-message.show {
+            display: block;
+        }
+
+        /* ========== FOOTER ========== */
+        footer {
+            background: var(--bg-secondary);
+            padding: 3rem 2rem;
+            border-top: 1px solid var(--border-color);
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-brand {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-tagline {
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            font-size: 0.95rem;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+
+        .footer-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+
+        .footer-contact {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-contact a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        .footer-bottom {
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        /* ========== FLOATING WHATSAPP ========== */
+        .floating-whatsapp {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 60px;
+            height: 60px;
+            background: #25D366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 999;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .floating-whatsapp:hover {
+            transform: scale(1.1);
+        }
+
+        .floating-whatsapp svg {
+            width: 32px;
+            height: 32px;
+            fill: white;
+        }
+
+        /* ========== MOBILE RESPONSIVE ========== */
+        @media (min-width: 768px) {
+            nav {
+                padding: 1.5rem 3rem;
+            }
+
+            .nav-menu {
+                display: flex;
+            }
+
+            .mobile-menu-toggle {
+                display: none;
+            }
+
+            .hero {
+                padding: 6rem 3rem;
+                min-height: 80vh;
+            }
+
+            .hero h1 {
+                font-size: 3rem;
+            }
+
+            .hero .subheading {
+                font-size: 1.2rem;
+            }
+
+            section {
+                padding: 5rem 3rem;
+            }
+
+            section h2 {
+                font-size: 2.5rem;
+                margin-bottom: 3.5rem;
+            }
+
+            .cards-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .cards-grid.two-col {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .testimonial-card {
+                min-height: 200px;
+            }
+
+            .timings-content {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .contact-container {
+                max-width: 700px;
+            }
+
+            .footer-links {
+                gap: 3rem;
+            }
+        }
+
+        @media (min-width: 1200px) {
+            nav {
+                padding: 1.5rem 4rem;
+            }
+
+            .hero {
+                padding: 8rem 4rem;
+            }
+
+            section {
+                padding: 6rem 4rem;
+            }
+
+            .cards-grid {
+                gap: 3rem;
+            }
+        }
+
+        /* ========== UTILITIES ========== */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+    <!-- NAVBAR -->
+    <nav id="navbar">
+        <div class="nav-logo">Apex Coaching</div>
+        <button class="mobile-menu-toggle" id="mobileMenuToggle">☰</button>
+        <ul class="nav-menu" id="navMenu">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#courses">Courses</a></li>
+            <li><a href="#results">Results</a></li>
+            <li><a href="#testimonials">Testimonials</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><button class="nav-cta" onclick="scrollToSection('contact')">Book Free Demo</button></li>
+        </ul>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section id="home" class="hero">
+        <h1>Board + Competitive Exam Coaching That Gets Results.</h1>
+        <p class="subheading">Quality teaching with personalized attention in small batches. Your success is our mission.</p>
+        <div class="hero-buttons">
+            <button class="btn-primary" onclick="scrollToSection('contact')">Book Free Demo</button>
+            <button class="btn-secondary" onclick="openWhatsApp()">WhatsApp Now</button>
+        </div>
+        <div class="trust-badges">
+            <div class="badge">⭐ 500+ Students</div>
+            <div class="badge">🕒 Flexible Batches</div>
+            <div class="badge">🎯 Result-Oriented Teaching</div>
+        </div>
+    </section>
+
+    <!-- WHY CHOOSE US -->
+    <section id="why-us" class="why-choose-us">
+        <h2>Why Choose Apex?</h2>
+        <div class="cards-grid">
+            <div class="card">
+                <div class="card-icon">
+                    <img src="https://images.unsplash.com/photo-1633356122544-f134324ef6db?w=100&h=100&fit=crop" alt="Expert Faculty">
+                </div>
+                <h3>Experienced Faculty</h3>
+                <p>Our teachers are subject experts with 10+ years of teaching experience. They simplify complex concepts and make learning enjoyable.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">
+                    <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=100&h=100&fit=crop" alt="Small Batches">
+                </div>
+                <h3>Small Batch Size</h3>
+                <p>Limited students per batch ensure personalized attention. Every doubt is addressed. No student is left behind.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">
+                    <img src="https://images.unsplash.com/photo-1611532736979-e83c5ff67973?w=100&h=100&fit=crop" alt="Doubt Sessions">
+                </div>
+                <h3>Weekly Tests + Doubt Solving</h3>
+                <p>Regular assessments track progress. Doubt sessions every week keep students on track with consistent improvement.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- COURSES -->
+    <section id="courses" class="courses">
+        <h2>Our Courses</h2>
+        <div class="cards-grid cards-grid two-col">
+            <div class="course-card">
+                <div class="course-image">
+                    <img src="https://images.unsplash.com/photo-1524594684752-0c1158a60925?w=600&h=200&fit=crop" alt="10th CBSE Course">
+                </div>
+                <div class="course-content">
+                    <div class="course-name">SSC / CBSE 10th</div>
+                    <p class="course-desc">Complete syllabus coverage with focus on board exams and competitive prep foundation.</p>
+                    <button class="btn-small" onclick="openWhatsApp('10th')">Enquire on WhatsApp</button>
+                </div>
+            </div>
+            <div class="course-card">
+                <div class="course-image">
+                    <img src="https://images.unsplash.com/photo-1427504494785-cdfa56dc62ee?w=600&h=200&fit=crop" alt="12th CBSE Course">
+                </div>
+                <div class="course-content">
+                    <div class="course-name">SSC / CBSE 12th</div>
+                    <p class="course-desc">Advanced concepts, exam strategies, and competitive exam edge for board toppers.</p>
+                    <button class="btn-small" onclick="openWhatsApp('12th')">Enquire on WhatsApp</button>
+                </div>
+            </div>
+            <div class="course-card">
+                <div class="course-image">
+                    <img src="https://images.unsplash.com/photo-1633356122544-f134324ef6db?w=600&h=200&fit=crop" alt="JEE Foundation">
+                </div>
+                <div class="course-content">
+                    <div class="course-name">JEE Foundation</div>
+                    <p class="course-desc">Intensive preparation for JEE Main/Advanced with expert guidance and regular mocks.</p>
+                    <button class="btn-small" onclick="openWhatsApp('JEE')">Enquire on WhatsApp</button>
+                </div>
+            </div>
+            <div class="course-card">
+                <div class="course-image">
+                    <img src="https://images.unsplash.com/photo-1611532736579-6b16e2b50449?w=600&h=200&fit=crop" alt="NEET Foundation">
+                </div>
+                <div class="course-content">
+                    <div class="course-name">NEET Foundation</div>
+                    <p class="course-desc">Biology, Chemistry, Physics mastery with NEET-specific strategies and doubt clearing.</p>
+                    <button class="btn-small" onclick="openWhatsApp('NEET')">Enquire on WhatsApp</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- RESULTS -->
+    <section id="results" class="results">
+        <h2>Our Results</h2>
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number">90%+</div>
+                <div class="stat-label">Scorers Every Year</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">1000+</div>
+                <div class="stat-label">Doubts Solved Monthly</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">500+</div>
+                <div class="stat-label">Happy Students</div>
+            </div>
+        </div>
+        <div style="margin-top: 3rem; text-align: center; color: var(--text-secondary);">
+            <p>Top students consistently score 95%, 93%, and 91% in board exams and competitive tests.</p>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section id="testimonials" class="testimonials">
+        <h2>What Students Say</h2>
+        <div class="cards-grid">
+            <div class="testimonial-card">
+                <div class="testimonial-header">
+                    <div class="testimonial-avatar">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=50&h=50&fit=crop" alt="Arjun">
+                    </div>
+                    <div class="testimonial-info">
+                        <h4>Arjun Sharma</h4>
+                        <div class="testimonial-class">12th CBSE</div>
+                    </div>
+                </div>
+                <p class="testimonial-text">"Teachers explain concepts very clearly. My score improved a lot. Best coaching institute in Dombivli."</p>
+            </div>
+            <div class="testimonial-card">
+                <div class="testimonial-header">
+                    <div class="testimonial-avatar">
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=50&h=50&fit=crop" alt="Priya">
+                    </div>
+                    <div class="testimonial-info">
+                        <h4>Priya Patel</h4>
+                        <div class="testimonial-class">JEE Aspirant</div>
+                    </div>
+                </div>
+                <p class="testimonial-text">"Small batch size means everyone gets personal attention. I cracked JEE thanks to the structured guidance here."</p>
+            </div>
+            <div class="testimonial-card">
+                <div class="testimonial-header">
+                    <div class="testimonial-avatar">
+                        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=50&h=50&fit=crop" alt="Rohit">
+                    </div>
+                    <div class="testimonial-info">
+                        <h4>Rohit Kumar</h4>
+                        <div class="testimonial-class">10th SSC</div>
+                    </div>
+                </div>
+                <p class="testimonial-text">"Weekly tests helped me track my progress. Doubt sessions are really helpful. Highly recommended for serious students."</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- TIMINGS & ADDRESS -->
+    <section id="timings" class="timings">
+        <h2>Visit Us</h2>
+        <div class="timings-content">
+            <div class="timing-info">
+                <h3>Batch Timings</h3>
+                <p><strong>Morning Batch:</strong> 6:30 AM - 8:30 AM</p>
+                <p><strong>Evening Batch:</strong> 4:00 PM - 6:00 PM</p>
+                <p><strong>Weekend Batch:</strong> Saturday & Sunday</p>
+                <p style="margin-top: 1rem; color: var(--text-secondary); font-size: 0.9rem;">Classes run 6 days a week. Flexible timing available on request.</p>
+            </div>
+            <div class="timing-info">
+                <h3>Address</h3>
+                <p>Apex Coaching Classes</p>
+                <p>Dombivli, Mumbai 421201</p>
+                <p style="margin-top: 1rem;">📍 Central Location</p>
+                <p style="margin-top: 0.5rem;">Near Dombivli Railway Station</p>
+                <p style="margin-top: 0.5rem;">Easy parking available</p>
+            </div>
+        </div>
+        <div class="map-placeholder" style="margin-top: 2rem;">
+            <div style="position: relative; z-index: 1; text-align: center;">
+                <div style="font-size: 2rem; margin-bottom: 0.5rem;">📍 Dombivli, Mumbai</div>
+                <div>Central Location • Easy to Reach</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT FORM -->
+    <section id="contact" class="contact">
+        <h2>Request Free Demo Class</h2>
+        <div class="contact-container">
+            <div class="success-message" id="successMessage">
+                ✓ Thanks! We'll contact you shortly. Check your WhatsApp for confirmation.
+            </div>
+            <form id="contactForm" onsubmit="handleFormSubmit(event)">
+                <div class="form-group">
+                    <label for="name">Student Name *</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="phone">Phone Number *</label>
+                    <input type="tel" id="phone" name="phone" placeholder="10-digit mobile number" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="class">Class / Program *</label>
+                    <select id="class" name="class" required>
+                        <option value="">Select your class</option>
+                        <option value="10th">10th SSC/CBSE</option>
+                        <option value="12th">12th SSC/CBSE</option>
+                        <option value="JEE">JEE Foundation</option>
+                        <option value="NEET">NEET Foundation</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Message (Optional)</label>
+                    <textarea id="message" name="message" placeholder="Tell us about your goals..."></textarea>
+                </div>
+
+                <button type="submit" class="form-submit">Request Callback</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">Apex Coaching Classes</div>
+            <div class="footer-tagline">Admissions Open | Learn Better. Score Higher.</div>
+            
+            <div class="footer-links">
+                <a href="#home">Home</a>
+                <a href="#courses">Courses</a>
+                <a href="#results">Results</a>
+                <a href="#testimonials">Testimonials</a>
+                <a href="#contact">Contact</a>
+            </div>
+
+            <div class="footer-contact">
+                📞 <a href="tel:+919876543210">+91 9876543210</a> | 
+                💬 <a href="javascript:openWhatsApp()">WhatsApp Us</a> | 
+                📧 <a href="mailto:info@apexcoaching.in">info@apexcoaching.in</a>
+            </div>
+
+            <div class="footer-bottom">
+                © 2026 Apex Coaching Classes, Dombivli. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- FLOATING WHATSAPP BUTTON -->
+    <div class="floating-whatsapp" onclick="openWhatsApp()" title="Chat with us on WhatsApp">
+        <svg viewBox="0 0 24 24">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.67-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.076 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421-7.403h-.004a9.87 9.87 0 00-4.894 1.235c-1.525.898-2.475 2.405-2.475 4.13 0 1.026.274 2.022.791 2.845L2.89 22.079l3.02-.987a9.9 9.9 0 004.712 1.204h.004c5.487 0 9.973-4.487 9.973-9.973 0-2.665-1.035-5.17-2.905-7.042-1.87-1.871-4.35-2.905-7.042-2.905"/>
+        </svg>
+    </div>
+
+    <script>
+        // Mobile Menu Toggle
+        const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+        const navMenu = document.getElementById('navMenu');
+
+        mobileMenuToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('hidden');
+        });
+
+        // Close menu when link is clicked
+        const navLinks = navMenu.querySelectorAll('a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.add('hidden');
+            });
+        });
+
+        // Smooth scroll to section
+        function scrollToSection(sectionId) {
+            const section = document.getElementById(sectionId);
+            if (section) {
+                section.scrollIntoView({ behavior: 'smooth' });
+                navMenu.classList.add('hidden');
+            }
+        }
+
+        // WhatsApp integration
+        function openWhatsApp(course = '') {
+            const phoneNumber = '919876543210'; // Replace with actual number
+            let message = 'Hi Apex Coaching, I want to enquire about admissions.';
+            
+            if (course) {
+                message = `Hi Apex Coaching, I'm interested in ${course} batch. Please send me details.`;
+            }
+
+            const encodedMessage = encodeURIComponent(message);
+            const whatsappURL = `https://wa.me/${phoneNumber}?text=${encodedMessage}`;
+            window.open(whatsappURL, '_blank');
+        }
+
+        // Form submission
+        function handleFormSubmit(event) {
+            event.preventDefault();
+
+            const name = document.getElementById('name').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const studentClass = document.getElementById('class').value;
+            const message = document.getElementById('message').value.trim();
+
+            // Validation
+            if (!name || !phone || !studentClass) {
+                alert('Please fill in all required fields.');
+                return;
+            }
+
+            if (!/^\d{10}$/.test(phone)) {
+                alert('Please enter a valid 10-digit phone number.');
+                return;
+            }
+
+            // Simulate form submission (no backend)
+            console.log('Form submitted:', { name, phone, studentClass, message });
+
+            // Show success message
+            const successMessage = document.getElementById('successMessage');
+            successMessage.classList.add('show');
+
+            // Reset form
+            document.getElementById('contactForm').reset();
+
+            // Auto open WhatsApp with inquiry
+            setTimeout(() => {
+                const inquiryMessage = `Hi Apex Coaching, I (${name}) just submitted my details for ${studentClass} batch. Please confirm my free demo class slot.`;
+                const encodedInquiry = encodeURIComponent(inquiryMessage);
+                const whatsappURL = `https://wa.me/919876543210?text=${encodedInquiry}`;
+                window.open(whatsappURL, '_blank');
+            }, 1000);
+
+            // Hide success message after 5 seconds
+            setTimeout(() => {
+                successMessage.classList.remove('show');
+            }, 5000);
+        }
+
+        // Sticky navbar on scroll
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.style.boxShadow = '0 4px 12px rgba(0, 0, 0, 0.3)';
+            } else {
+                navbar.style.boxShadow = '0 2px 10px rgba(0, 0, 0, 0.3)';
+            }
+        });
+    </script>
+</body>
+</html>
