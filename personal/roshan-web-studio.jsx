@@ -748,9 +748,6 @@ export default function RoshanWebStudio() {
                 <li><a href={whatsappLink} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-[#FFFFFF] transition">
                   <MessageCircle size={16} /> WhatsApp
                 </a></li>
-                <li><a href="tel:+918600333251" className="flex items-center gap-2 hover:text-[#FFFFFF] transition">
-                  <Phone size={16} /> Call Us
-                </a></li>
                 <li><a href="mailto:roshanbarve29@gmail.com" className="flex items-center gap-2 hover:text-[#FFFFFF] transition">
                   <Mail size={16} /> Email
                 </a></li>
